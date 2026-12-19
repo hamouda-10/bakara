@@ -1,0 +1,573 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #100d0c;
+  --ink-soft: #4a3f3a;
+  --paper: #ece0d8;
+  --paper-soft: #f4ebe4;
+  --paper-card: #e6d6c8;
+  --stage: #e0d4ce;
+  --red: #c8101a;
+  --red-dark: #a90c15;
+  --cobalt: #0a2a9c;
+  --ochre: #7a4a00;
+  --pad: clamp(20px, 2.8vw, 48px);
+  --font-ruqaa: "Aref Ruqaa", "Traditional Arabic", serif;
+  --font-sans: "Tajawal", "Arial", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  direction: rtl;
+}
+
+.font-ruqaa {
+  font-family: var(--font-ruqaa);
+}
+
+.font-sans-ar {
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-ruqaa);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Primary Ravel Button */
+.btn-ravel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 54px;
+  padding: 0 32px;
+  border-radius: 99px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-ruqaa);
+  font-size: 22px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-ravel:hover {
+  transform: scale(1.04);
+  background: var(--red-dark);
+}
+
+.btn-ravel:active {
+  transform: scale(0.98);
+}
+
+.btn-outline-ravel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid rgba(16, 13, 12, 0.28);
+  font-family: var(--font-ruqaa);
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.btn-outline-ravel:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(200, 16, 26, 0.04);
+}
+
+/* Underlined Text Link */
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 8px 0 4px;
+  border-bottom: 2px solid currentColor;
+  font-family: var(--font-ruqaa);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.more-link:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* Fixed Navigation */
+.ravel-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 16px var(--pad);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+.ravel-nav.scrolled {
+  background: rgba(236, 224, 216, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom-color: rgba(16, 13, 12, 0.08);
+}
+
+/* Fixed Scroll Rail (Left side in RTL for natural balance with right-aligned headings) */
+.ravel-rail {
+  position: fixed;
+  left: calc(var(--pad) - 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 34vh;
+  z-index: 30;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.ravel-rail::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--red);
+  border-radius: 2px;
+  opacity: 0.85;
+}
+
+.ravel-rail-ball {
+  position: absolute;
+  left: 50%;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  will-change: transform;
+}
+
+/* Film Stage */
+.ravel-top {
+  position: relative;
+  height: 700svh;
+  background: var(--stage);
+}
+
+.ravel-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--stage);
+}
+
+.ravel-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Overlay Copy */
+.ravel-say {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: 10;
+}
+
+.ravel-say .ln {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0.12em 0.28em;
+  margin-bottom: -0.22em;
+}
+
+.ravel-say .ln > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+.ravel-say a,
+.ravel-say button {
+  pointer-events: auto;
+}
+
+.say-s0 {
+  position: absolute;
+  right: var(--pad);
+  top: 15%;
+  text-align: right;
+}
+
+.say-s0 h1 {
+  font-size: clamp(50px, 7.6vw, 134px);
+  line-height: 1.06;
+  color: var(--ink);
+  margin: 0;
+  text-shadow: 0 2px 24px rgba(236, 224, 216, 0.5);
+}
+
+.say-s0 .sub {
+  font-family: var(--font-ruqaa);
+  font-size: clamp(21px, 2.1vw, 34px);
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 0.45em;
+  text-shadow: 0 1px 16px rgba(236, 224, 216, 0.65);
+}
+
+.say-s1 {
+  position: absolute;
+  right: 42%;
+  top: 30%;
+  text-align: right;
+}
+
+.say-s2 {
+  position: absolute;
+  right: var(--pad);
+  top: 13%;
+  text-align: right;
+}
+
+.say-big {
+  font-size: clamp(60px, 12vw, 210px);
+  line-height: 1.0;
+  margin: 0;
+}
+
+.say-sub {
+  font-family: var(--font-ruqaa);
+  font-size: clamp(21px, 2vw, 32px);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0.35em 0 0.4em;
+  color: var(--ink);
+  text-shadow: 0 1px 18px rgba(236, 224, 216, 0.72);
+}
+
+.say-s3 {
+  position: absolute;
+  right: 54%;
+  top: 56%;
+  text-align: right;
+}
+
+.say-s3 .wait-word {
+  font-family: var(--font-ruqaa);
+  font-size: clamp(42px, 5.4vw, 96px);
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(16, 13, 12, 0.55);
+}
+
+.say-s4-title {
+  position: absolute;
+  top: 10%;
+  right: var(--pad);
+  left: calc(var(--pad) + 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-ruqaa);
+  font-size: clamp(54px, 11vw, 190px);
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--ink);
+  text-shadow: 0 2px 24px rgba(236, 224, 216, 0.45);
+}
+
+.say-s4-sub {
+  position: absolute;
+  right: var(--pad);
+  bottom: 38px;
+  max-width: 14em;
+  font-family: var(--font-ruqaa);
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+  text-align: right;
+  text-shadow: 0 1px 14px rgba(236, 224, 216, 0.7);
+}
+
+.say-s4-cta {
+  position: absolute;
+  left: calc(var(--pad) + 32px);
+  bottom: 32px;
+}
+
+/* Shop Showcase */
+.ravel-knits {
+  position: relative;
+  overflow: clip;
+  padding: clamp(96px, 11vw, 180px) var(--pad) clamp(60px, 8vw, 110px);
+  background: var(--paper);
+}
+
+.ravel-yarn-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ravel-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 90px);
+  margin-top: clamp(56px, 7.5vw, 120px);
+}
+
+.ravel-row img {
+  width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ravel-row:hover img {
+  transform: translateY(-6px) scale(1.015);
+}
+
+.ravel-row-reverse .ravel-row-media {
+  order: 2;
+}
+
+.ravel-row-reverse .ravel-row-text {
+  order: 1;
+  padding-right: clamp(0px, 4vw, 72px);
+}
+
+/* Smooth backdrop blend for generated product photos inside cards */
+.product-card-img-wrap {
+  background: #e6d6c8;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+/* Custom scrollbar for drawers */
+.drawer-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.drawer-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background: rgba(16, 13, 12, 0.2);
+  border-radius: 99px;
+}
+
+/* Tabular figures for EGP prices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile & Portrait adjustments */
+@media (max-width: 760px), (orientation: portrait) {
+  .ravel-rail {
+    left: 6px;
+    height: 26vh;
+  }
+
+  .say-s0,
+  .say-s1,
+  .say-s2 {
+    right: 20px;
+    left: 38px;
+    top: 90px;
+    text-align: right;
+  }
+
+  .say-s0 h1 {
+    font-size: min(13.5vw, 84px);
+  }
+
+  .say-big {
+    font-size: min(21vw, 130px);
+  }
+
+  .say-s3 {
+    right: 20px;
+    left: 38px;
+    top: 52%;
+    text-align: center;
+  }
+
+  .say-s3 .wait-word {
+    font-size: 56px;
+  }
+
+  .say-s4-title {
+    top: 86px;
+    right: 20px;
+    left: 38px;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: min(20vw, 118px);
+    gap: 0.06em;
+  }
+
+  .say-s4-sub {
+    top: calc(108px + min(42vw, 240px));
+    bottom: auto;
+    right: 20px;
+    left: 38px;
+    font-size: 20px;
+    max-width: none;
+  }
+
+  .say-s4-cta {
+    top: calc(176px + min(42vw, 240px));
+    bottom: auto;
+    right: 20px;
+    left: auto;
+  }
+
+  .ravel-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .ravel-row-reverse .ravel-row-media {
+    order: 0;
+  }
+
+  .ravel-row-reverse .ravel-row-text {
+    order: 1;
+    padding-right: 0;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn-ravel,
+  .ravel-row img {
+    transition: none;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-drawer {
+  animation: slideInRight 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade {
+  animation: fadeIn 0.22s ease forwards;
+}
+
+.animate-pop {
+  animation: popUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
